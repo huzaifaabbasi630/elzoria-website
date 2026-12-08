@@ -1,0 +1,8 @@
+{
+  "name": "ELZORIA",
+  "description": "ELZORIA — Time, Perfected. Luxury analog timepieces crafted with timeless horological precision.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

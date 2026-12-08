@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An ELZORIA non-smartwatch timepiece listing displayed in the storefront and managed in /admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "series": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "price": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "badge": { "type": "string", "maxLength": 30 },
+        "inStock": { "type": "boolean" },
+        "visible": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "images": { "type": "array" },
+        "specs": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "price", "description", "images", "inStock", "visible", "featured", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "A watch collection category managed from /admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 50, "pattern": "^[a-zA-Z0-9_\\- ]+$" },
+        "subtitle": { "type": "string", "maxLength": 120 },
+        "image": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "image", "order", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A Cash on Delivery customer order containing PII, readable only by admins.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 350 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "fullName", "phone", "city", "address", "items", "total", "status", "createdAt", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront configuration and sale timer controls managed by admin.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "heroTagline": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "heroVideoUrl": { "type": "string", "maxLength": 1000 },
+        "whatsappNumber": { "type": "string", "minLength": 8, "maxLength": 25 },
+        "phoneNumber": { "type": "string", "minLength": 8, "maxLength": 25 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "saleEnabled": { "type": "boolean" },
+        "saleMessage": { "type": "string", "maxLength": 120 },
+        "saleEndIso": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "heroTagline", "whatsappNumber", "phoneNumber", "saleEnabled", "saleMessage", "saleEndIso", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted admin allowlist document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public timepiece catalog managed by admins."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Public watch category tiles managed by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer COD orders; write-once create for customers, read/manage strictly for admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront & sale timer configuration documents."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin UID registry."
+    }
+  }
+}
