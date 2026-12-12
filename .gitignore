@@ -6,8 +6,7 @@ coverage/
 *.log
 .env*
 !.env.example
-data/
+/data/
 uploads/
 .vercel/
 elzoria-website.zip
-
