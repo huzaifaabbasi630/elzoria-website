@@ -680,14 +680,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({
     };
 
     // Save to server API so ID/Password admins always see every order
-    try {
-      await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, ...baseFields }),
-      });
-    } catch (err) {
-      console.warn('Server order sync warning:', err);
+    const serverResponse = await fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, ...baseFields }),
+    });
+    const serverResult = (await serverResponse.json().catch(() => null)) as
+      | { error?: string }
+      | null;
+    if (!serverResponse.ok) {
+      throw new Error(serverResult?.error || 'Could not save your order.');
     }
 
     // Also persist to Firestore

@@ -7,5 +7,7 @@ coverage/
 .env*
 !.env.example
 data/
+uploads/
+.vercel/
 elzoria-website.zip
 

@@ -220,7 +220,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToStore }) => {
     setErrorBanner(null);
     try {
       await seedStarterCatalog();
-      notify('Published starter 20 watches, 12 categories & store settings to Firestore.');
+      notify('Published starter watches, categories, and store settings.');
     } catch (err: unknown) {
       setErrorBanner((err as Error)?.message || 'Failed to publish starter catalog.');
     } finally {
